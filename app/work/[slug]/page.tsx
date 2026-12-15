@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
@@ -10,9 +11,31 @@ export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
 }
 
-export default async function ProjectCaseStudyPage({
+export default function ProjectCaseStudyPage({
   params,
 }: PageProps<"/work/[slug]">) {
+  return (
+    <div className="min-h-screen bg-[#080a0f] text-[#eaf0f6]">
+      <Suspense
+        fallback={
+          <main className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-16">
+            <div className="h-5 w-36 animate-pulse rounded bg-white/10" />
+            <div className="mt-8 h-10 w-64 animate-pulse rounded bg-white/10" />
+            <div className="mt-4 h-20 w-full animate-pulse rounded-xl bg-white/5" />
+          </main>
+        }
+      >
+        <CaseStudyContent params={params} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function CaseStudyContent({
+  params,
+}: {
+  params: PageProps<"/work/[slug]">["params"];
+}) {
   const { slug } = await params;
   const project = PROJECTS.find((item) => item.slug === slug);
 
@@ -25,8 +48,7 @@ export default async function ProjectCaseStudyPage({
   )}`;
 
   return (
-    <div className="min-h-screen bg-[#080a0f] text-[#eaf0f6]">
-      <main className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-16">
+    <main className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-16">
         <Link
           href="/#work"
           className="inline-flex items-center gap-2 text-sm text-[#8a96a3] transition-colors hover:text-[#eaf0f6]"
@@ -130,6 +152,5 @@ export default async function ProjectCaseStudyPage({
           </a>
         </div>
       </main>
-    </div>
   );
 }
