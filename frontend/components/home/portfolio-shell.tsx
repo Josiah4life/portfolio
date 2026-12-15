@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { HeroSection } from "@/frontend/components/hero/hero-section";
 import { Navbar } from "@/frontend/components/layout/navbar";
+import { WorkSection } from "@/frontend/components/work/work-section";
 
 export function PortfolioShell() {
   const [introDone, setIntroDone] = useState(false);
@@ -30,18 +31,9 @@ export function PortfolioShell() {
           onToggleNeed={handleToggleNeed}
         />
 
-        {/* Phase 2 & Phase 3 sections will replace these anchors */}
-        <section
-          id="work"
-          className="mx-auto max-w-6xl border-t border-white/10 px-5 py-20 sm:px-8"
-        >
-          <h2 className="text-3xl font-extrabold tracking-tight">
-            Selected Work
-          </h2>
-          <p className="mt-2 text-sm text-[#8a96a3]">
-            Phase 2 showcase coming next.
-          </p>
-        </section>
+        <WorkSection />
+
+        {/* Phase 3 sections will replace these anchors */}
 
         <section
           id="about"

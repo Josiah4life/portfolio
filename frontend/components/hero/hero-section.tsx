@@ -59,13 +59,13 @@ export function HeroSection({
   }, [onIntroDone]);
 
   const handlePortraitTap = useCallback(() => {
-    if (!introDone) return;
+    if (!introDone || isSmiling) return;
     setIsSmiling(true);
     if (smileTimerRef.current) window.clearTimeout(smileTimerRef.current);
     smileTimerRef.current = window.setTimeout(() => {
       setIsSmiling(false);
-    }, 1700);
-  }, [introDone]);
+    }, 1600);
+  }, [introDone, isSmiling]);
 
   useEffect(() => {
     return () => {

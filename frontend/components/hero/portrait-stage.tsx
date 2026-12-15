@@ -23,6 +23,8 @@ export function PortraitStage({
   const [useSafariWipe, setUseSafariWipe] = useState(false);
   const [wipeProgress, setWipeProgress] = useState(-12);
   const [wiping, setWiping] = useState(false);
+  const [isPopping, setIsPopping] = useState(false);
+  const popTimerRef = useRef<number | null>(null);
   const completedRef = useRef(false);
 
   useEffect(() => {
@@ -115,12 +117,30 @@ export function PortraitStage({
       ? `linear-gradient(#000 ${wipeProgress}%, transparent ${wipeProgress + 12}%)`
       : undefined;
 
+  const handleTap = () => {
+    if (!introDone || isSmiling) return;
+    setIsPopping(true);
+    if (popTimerRef.current) window.clearTimeout(popTimerRef.current);
+    popTimerRef.current = window.setTimeout(() => {
+      setIsPopping(false);
+    }, 180);
+    onPortraitTap();
+  };
+
+  useEffect(() => {
+    return () => {
+      if (popTimerRef.current) window.clearTimeout(popTimerRef.current);
+    };
+  }, []);
+
   return (
     <button
       type="button"
-      onClick={onPortraitTap}
+      onClick={handleTap}
       aria-label="Josiah portrait — tap to smile"
-      className="group relative mx-auto block aspect-[464/622] w-full max-w-[300px] cursor-pointer select-none border-0 bg-transparent p-0 text-left transition-transform duration-200 active:scale-[0.98] sm:max-w-[340px] lg:max-w-[420px]"
+      className={`group relative mx-auto block aspect-[464/622] w-full max-w-[300px] cursor-pointer select-none border-0 bg-transparent p-0 text-left transition-transform duration-200 ease-out active:scale-[0.98] sm:max-w-[340px] lg:max-w-[420px] ${
+        isPopping ? "scale-[1.02]" : "scale-100"
+      }`}
     >
       <span
         aria-hidden="true"
@@ -175,14 +195,16 @@ export function PortraitStage({
         />
 
         <Image
-          src="/portrait/portrait-smiling-v4.webp"
+          src="/portrait/portrait-smiling-v5.webp"
           alt=""
           aria-hidden="true"
           fill
           sizes="(max-width: 640px) 300px, (max-width: 1024px) 340px, 420px"
           draggable={false}
-          className={`z-20 object-contain transition-opacity duration-150 ${
-            introDone && isSmiling ? "opacity-100" : "opacity-0"
+          className={`z-20 object-contain transition-opacity ease-out ${
+            introDone && isSmiling
+              ? "opacity-100 duration-200"
+              : "opacity-0 duration-300"
           }`}
         />
       </div>
