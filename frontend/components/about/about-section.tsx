@@ -28,75 +28,27 @@ export function AboutSection() {
       className="mx-auto max-w-6xl px-5 py-20 sm:px-8"
     >
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        {/* Editorial poster + parallax depth cutout */}
+        {/* Open studio cutout */}
         <div
           ref={cardRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          className="group relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden rounded-xl border border-dashed border-white/15 bg-[#0b0e14] lg:mx-0"
+          className="group relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden lg:mx-0"
         >
-          {/* Corner ticks */}
-          <span aria-hidden="true" className="pointer-events-none absolute -left-px -top-px z-30 h-3 w-3 rounded-tl-xl border-l-2 border-t-2 border-white/25" />
-          <span aria-hidden="true" className="pointer-events-none absolute -right-px -top-px z-30 h-3 w-3 rounded-tr-xl border-r-2 border-t-2 border-white/25" />
-          <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px z-30 h-3 w-3 rounded-bl-xl border-b-2 border-l-2 border-white/25" />
-          <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px z-30 h-3 w-3 rounded-br-xl border-b-2 border-r-2 border-white/25" />
-
-          {/* Diagonal studio spotlight */}
+          {/* Soft studio backlight so dark shirt separates cleanly from #080a0f */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 80% 65% at 50% 34%, rgba(76, 201, 255, 0.16), rgba(255, 180, 84, 0.06) 45%, transparent 74%)",
+                "radial-gradient(circle at 50% 42%, rgba(76, 201, 255, 0.13), rgba(255, 180, 84, 0.05) 42%, transparent 68%)",
             }}
           />
 
-          {/* Layer 1: Giant cropped poster typography */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex select-none flex-col justify-between overflow-hidden px-3 py-5 transition-transform duration-300 ease-out"
+            className="relative h-full w-full transition-transform duration-300 ease-out"
             style={{
-              transform: `translate3d(${tilt.x * -8}px, ${tilt.y * -6}px, 0)`,
-            }}
-          >
-            <span className="text-[4.75rem] font-extrabold leading-[0.84] tracking-tighter text-white/[0.045]">
-              JOSIAH
-            </span>
-            <span
-              className="self-end text-[4.5rem] font-extrabold leading-[0.84] tracking-tighter text-transparent"
-              style={{ WebkitTextStroke: "1px rgba(255, 255, 255, 0.08)" }}
-            >
-              BUILD
-            </span>
-            <span className="text-[4.5rem] font-extrabold leading-[0.84] tracking-tighter text-white/[0.035]">
-              CRAFT
-            </span>
-          </div>
-
-          {/* Layer 2: Floating wireframe UI chips behind shoulders */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 transition-transform duration-300 ease-out"
-            style={{
-              transform: `translate3d(${tilt.x * -14}px, ${tilt.y * -10}px, 0)`,
-            }}
-          >
-            <div className="absolute left-4 top-6 rounded-lg border border-white/10 bg-[#0e1219]/80 px-2.5 py-1.5 font-mono text-[10px] text-[#4cc9ff]/80 backdrop-blur-sm">
-              {"<UI />"}
-            </div>
-            <div className="absolute right-4 top-14 rounded-lg border border-white/10 bg-[#0e1219]/80 px-2.5 py-1.5 font-mono text-[10px] text-[#5ce1a6]/80 backdrop-blur-sm">
-              API · 200 OK
-            </div>
-            <div className="absolute bottom-24 left-4 rounded-lg border border-white/10 bg-[#0e1219]/75 px-2.5 py-1.5 font-mono text-[10px] text-[#ffb454]/80 backdrop-blur-sm">
-              motion.spring
-            </div>
-          </div>
-
-          {/* Layer 3: Foreground cutout */}
-          <div
-            className="relative z-20 h-full w-full transition-transform duration-300 ease-out"
-            style={{
-              transform: `translate3d(${tilt.x * 6}px, ${tilt.y * 4}px, 0)`,
+              transform: `translate3d(${tilt.x * 5}px, ${tilt.y * 4}px, 0)`,
             }}
           >
             <Image
@@ -104,13 +56,13 @@ export function AboutSection() {
               alt="Josiah Olaoye"
               fill
               sizes="(max-width: 1024px) 380px, 420px"
-              className="object-contain object-bottom pt-4 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              className="object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.02]"
             />
           </div>
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/60 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080a0f] via-[#080a0f]/65 to-transparent"
           />
         </div>
 
