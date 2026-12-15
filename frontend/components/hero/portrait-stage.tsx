@@ -144,10 +144,6 @@ export function PortraitStage({
     >
       <span
         aria-hidden="true"
-        className="portrait-grid-bg pointer-events-none absolute -inset-[8%]"
-      />
-      <span
-        aria-hidden="true"
         className="pointer-events-none absolute inset-[6%] bg-[radial-gradient(circle,rgba(76,201,255,0.16),transparent_65%)]"
       />
 

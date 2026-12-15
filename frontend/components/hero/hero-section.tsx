@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
+import { HeroRippleBg } from "@/frontend/components/hero/hero-ripple-bg";
 import { PortraitStage } from "@/frontend/components/hero/portrait-stage";
 import { useBlink } from "@/frontend/hooks/use-blink";
 import { CONTACT_INFO, SERVICE_NEEDS } from "@/shared/constants/portfolio";
@@ -202,10 +203,13 @@ export function HeroSection({
       : null;
 
   return (
-    <section
-      id="top"
-      className="relative mx-auto grid min-h-[100svh] w-full max-w-6xl grid-cols-1 items-center gap-8 px-5 pb-14 pt-24 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pt-28"
-    >
+    <div className="relative overflow-hidden">
+      <HeroRippleBg active={introDone} />
+
+      <section
+        id="top"
+        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl grid-cols-1 items-center gap-8 px-5 pb-14 pt-24 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pt-28"
+      >
       <div className="flex justify-center">
         <PortraitStage
           introDone={introDone}
@@ -395,6 +399,7 @@ export function HeroSection({
           Skip intro, I won’t be offended
         </button>
       )}
-    </section>
+      </section>
+    </div>
   );
 }
