@@ -28,8 +28,15 @@ export const PROJECTS: ProjectItem[] = [
     slug: "hopeflow",
     title: "HopeFlow",
     tag: "Health-Tech Platform",
-    status: "Case Study",
+    status: "Live",
     featured: true,
+    liveUrl: "https://hopeflow-donation.vercel.app/",
+    previewMedia: {
+      webm: "/record-site/hopeflow/hopeflow.webm",
+      mp4: "/record-site/hopeflow/hopeflow.mp4",
+      poster: "/record-site/hopeflow/hopeflow.jpg",
+      playbackRate: 1,
+    },
     summary:
       "A 5-portal blood donation ecosystem connecting donors, blood banks, hospitals, and admins with strict role-based access.",
     role: "Full-Stack Engineer & System Architect",
@@ -79,6 +86,12 @@ export const PROJECTS: ProjectItem[] = [
     title: "YumeFlow",
     tag: "Luxury E-Commerce",
     status: "In Progress",
+    previewMedia: {
+      webm: "/record-site/yumeflow/yumeflow.webm",
+      mp4: "/record-site/yumeflow/yumeflow.mp4",
+      poster: "/record-site/yumeflow/yumeflow.jpg",
+      playbackRate: 1,
+    },
     summary:
       "A custom luxury streetwear storefront built from scratch with social commerce feeds, admin order management, and Paystack/Flutterwave payments.",
     role: "Full-Stack & UI Engineer",
