@@ -65,9 +65,9 @@ export function WorkSection() {
   return (
     <section
       id="work"
-      className="mx-auto max-w-6xl border-t border-white/10 px-5 py-20 sm:px-8"
+      className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16"
     >
-      <div className="mb-10">
+      <div className="mb-8">
         <h2 className="text-3xl font-extrabold tracking-tight text-[#eaf0f6] sm:text-4xl">
           Things I’ve built
         </h2>

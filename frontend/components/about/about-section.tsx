@@ -88,12 +88,12 @@ export function AboutSection() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#8a96a3]">
             I build websites, web apps, dashboards, and online stores from
-            scratch, pairing smooth animations with reliable databases and clean
-            code.
+            scratch. Everything I ship is fast, easy to use, and backed by a
+            solid database.
           </p>
           <p className="mt-3 text-base leading-relaxed text-[#8a96a3]">
-            Whether it is a simple brand site or a full multi-user platform, I
-            care about making things fast, easy to use, and built to last.
+            Whether it is a simple brand page or a multi-user platform, I care
+            about getting the details right.
           </p>
 
           <div className="mt-8">
