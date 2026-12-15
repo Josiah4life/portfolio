@@ -5,9 +5,14 @@ import { ArrowUpRight, X } from "lucide-react";
 import { useBlink } from "@/frontend/hooks/use-blink";
 import { CONTACT_INFO, NAV_LINKS } from "@/shared/constants/portfolio";
 
-const EDGE_MARGIN = 12;
-const ORB_SIZE = 44;
-const VERTICAL_PADDING = 78;
+const VERTICAL_PADDING = 76;
+
+function getOrbMetrics(viewportWidth: number) {
+  if (viewportWidth < 640) {
+    return { orbSize: 36, edgeMargin: 6 };
+  }
+  return { orbSize: 40, edgeMargin: 10 };
+}
 
 export function MobileFloatingNav() {
   const [open, setOpen] = useState(false);
@@ -30,15 +35,16 @@ export function MobileFloatingNav() {
     const initPosition = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      const { orbSize, edgeMargin } = getOrbMetrics(w);
       setPos((prev) => {
         if (!prev) {
           return {
-            x: w - ORB_SIZE - EDGE_MARGIN,
+            x: w - orbSize - edgeMargin,
             y: Math.round(h * 0.56),
           };
         }
         return {
-          x: side === "right" ? w - ORB_SIZE - EDGE_MARGIN : EDGE_MARGIN,
+          x: side === "right" ? w - orbSize - edgeMargin : edgeMargin,
           y: Math.min(Math.max(prev.y, VERTICAL_PADDING), h - VERTICAL_PADDING),
         };
       });
@@ -101,11 +107,12 @@ export function MobileFloatingNav() {
 
     if (!start.moved) return;
 
-    const maxX = window.innerWidth - ORB_SIZE - EDGE_MARGIN;
+    const { orbSize, edgeMargin } = getOrbMetrics(window.innerWidth);
+    const maxX = window.innerWidth - orbSize - edgeMargin;
     const maxY = window.innerHeight - VERTICAL_PADDING;
 
     setPos({
-      x: Math.min(Math.max(start.startX + dx, EDGE_MARGIN), maxX),
+      x: Math.min(Math.max(start.startX + dx, edgeMargin), maxX),
       y: Math.min(Math.max(start.startY + dy, VERTICAL_PADDING), maxY),
     });
   };
@@ -127,13 +134,14 @@ export function MobileFloatingNav() {
     }
 
     const w = window.innerWidth;
-    const center = pos.x + ORB_SIZE / 2;
+    const { orbSize, edgeMargin } = getOrbMetrics(w);
+    const center = pos.x + orbSize / 2;
     const nextSide = center < w / 2 ? "left" : "right";
     setSide(nextSide);
     setPos((prev) =>
       prev
         ? {
-            x: nextSide === "left" ? EDGE_MARGIN : w - ORB_SIZE - EDGE_MARGIN,
+            x: nextSide === "left" ? edgeMargin : w - orbSize - edgeMargin,
             y: prev.y,
           }
         : prev
@@ -154,7 +162,7 @@ export function MobileFloatingNav() {
           <nav
             aria-label="Quick navigation"
             className={`absolute top-1/2 -translate-y-1/2 flex flex-col gap-1 rounded-xl border border-white/15 bg-[#0e1219]/95 p-1.5 shadow-2xl backdrop-blur-md ${
-              side === "right" ? "right-14" : "left-14"
+              side === "right" ? "right-11 sm:right-12" : "left-11 sm:left-12"
             }`}
           >
             {NAV_LINKS.map((link) => (
@@ -189,18 +197,18 @@ export function MobileFloatingNav() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className={`flex h-11 w-11 touch-none select-none items-center justify-center rounded-full border bg-[#0e1219]/90 shadow-lg backdrop-blur-md transition-transform active:scale-95 ${
+          className={`flex h-9 w-9 sm:h-10 sm:w-10 touch-none select-none items-center justify-center rounded-full border bg-[#0e1219]/90 shadow-lg backdrop-blur-md transition-transform active:scale-95 ${
             open
               ? "border-[#4cc9ff]/70 text-[#4cc9ff] shadow-[0_0_20px_rgba(76,201,255,0.2)]"
               : "border-white/20 text-[#eaf0f6]"
           }`}
         >
           {open ? (
-            <X className="h-4 w-4" aria-hidden="true" />
+            <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
           ) : (
             <svg
               viewBox="0 0 24 24"
-              className="h-5 w-5"
+              className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
               fill="none"
               aria-hidden="true"
             >

@@ -1,12 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, GitBranch } from "lucide-react";
 import { CONTACT_INFO, EXPERIENCE_COMMITS } from "@/shared/constants/portfolio";
 
 export function AboutSection() {
   const [activeId, setActiveId] = useState(EXPERIENCE_COMMITS[0].id);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const cardRef = useRef<HTMLDivElement | null>(null);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    setTilt({ x: nx, y: ny });
+  };
+
+  const handlePointerLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
 
   return (
     <section
@@ -14,46 +28,89 @@ export function AboutSection() {
       className="mx-auto max-w-6xl px-5 py-20 sm:px-8"
     >
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        {/* Clean cutout on dark blueprint grid */}
-        <div className="group relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden rounded-xl border border-dashed border-white/15 bg-[#0e1219] lg:mx-0">
+        {/* Editorial poster + parallax depth cutout */}
+        <div
+          ref={cardRef}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          className="group relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden rounded-xl border border-dashed border-white/15 bg-[#0b0e14] lg:mx-0"
+        >
           {/* Corner ticks */}
-          <span aria-hidden="true" className="pointer-events-none absolute -left-px -top-px z-20 h-3 w-3 rounded-tl-xl border-l-2 border-t-2 border-white/25" />
-          <span aria-hidden="true" className="pointer-events-none absolute -right-px -top-px z-20 h-3 w-3 rounded-tr-xl border-r-2 border-t-2 border-white/25" />
-          <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px z-20 h-3 w-3 rounded-bl-xl border-b-2 border-l-2 border-white/25" />
-          <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px z-20 h-3 w-3 rounded-br-xl border-b-2 border-r-2 border-white/25" />
+          <span aria-hidden="true" className="pointer-events-none absolute -left-px -top-px z-30 h-3 w-3 rounded-tl-xl border-l-2 border-t-2 border-white/25" />
+          <span aria-hidden="true" className="pointer-events-none absolute -right-px -top-px z-30 h-3 w-3 rounded-tr-xl border-r-2 border-t-2 border-white/25" />
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px z-30 h-3 w-3 rounded-bl-xl border-b-2 border-l-2 border-white/25" />
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px z-30 h-3 w-3 rounded-br-xl border-b-2 border-r-2 border-white/25" />
 
-          {/* Blueprint grid */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-60"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
-            }}
-          />
-
-          {/* Subtle rim glow so dark shirt separates cleanly */}
+          {/* Diagonal studio spotlight */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(circle at 50% 42%, rgba(76, 201, 255, 0.14), rgba(255, 180, 84, 0.05) 45%, transparent 72%)",
+                "radial-gradient(ellipse 80% 65% at 50% 34%, rgba(76, 201, 255, 0.16), rgba(255, 180, 84, 0.06) 45%, transparent 74%)",
             }}
           />
 
-          <Image
-            src="/about/josiah-smiling-cutout.webp"
-            alt="Josiah Olaoye"
-            fill
-            sizes="(max-width: 1024px) 380px, 420px"
-            className="z-10 object-contain object-bottom pt-4 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-          />
+          {/* Layer 1: Giant cropped poster typography */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex select-none flex-col justify-between overflow-hidden px-3 py-5 transition-transform duration-300 ease-out"
+            style={{
+              transform: `translate3d(${tilt.x * -8}px, ${tilt.y * -6}px, 0)`,
+            }}
+          >
+            <span className="text-[4.75rem] font-extrabold leading-[0.84] tracking-tighter text-white/[0.045]">
+              JOSIAH
+            </span>
+            <span
+              className="self-end text-[4.5rem] font-extrabold leading-[0.84] tracking-tighter text-transparent"
+              style={{ WebkitTextStroke: "1px rgba(255, 255, 255, 0.08)" }}
+            >
+              BUILD
+            </span>
+            <span className="text-[4.5rem] font-extrabold leading-[0.84] tracking-tighter text-white/[0.035]">
+              CRAFT
+            </span>
+          </div>
+
+          {/* Layer 2: Floating wireframe UI chips behind shoulders */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 transition-transform duration-300 ease-out"
+            style={{
+              transform: `translate3d(${tilt.x * -14}px, ${tilt.y * -10}px, 0)`,
+            }}
+          >
+            <div className="absolute left-4 top-6 rounded-lg border border-white/10 bg-[#0e1219]/80 px-2.5 py-1.5 font-mono text-[10px] text-[#4cc9ff]/80 backdrop-blur-sm">
+              {"<UI />"}
+            </div>
+            <div className="absolute right-4 top-14 rounded-lg border border-white/10 bg-[#0e1219]/80 px-2.5 py-1.5 font-mono text-[10px] text-[#5ce1a6]/80 backdrop-blur-sm">
+              API · 200 OK
+            </div>
+            <div className="absolute bottom-24 left-4 rounded-lg border border-white/10 bg-[#0e1219]/75 px-2.5 py-1.5 font-mono text-[10px] text-[#ffb454]/80 backdrop-blur-sm">
+              motion.spring
+            </div>
+          </div>
+
+          {/* Layer 3: Foreground cutout */}
+          <div
+            className="relative z-20 h-full w-full transition-transform duration-300 ease-out"
+            style={{
+              transform: `translate3d(${tilt.x * 6}px, ${tilt.y * 4}px, 0)`,
+            }}
+          >
+            <Image
+              src="/about/josiah-smiling-cutout.webp"
+              alt="Josiah Olaoye"
+              fill
+              sizes="(max-width: 1024px) 380px, 420px"
+              className="object-contain object-bottom pt-4 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            />
+          </div>
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-[#0e1219] via-[#0e1219]/60 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/60 to-transparent"
           />
         </div>
 
