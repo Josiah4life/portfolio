@@ -175,7 +175,7 @@ export function PortraitStage({
         />
 
         <Image
-          src="/portrait/portrait-smiling-v2.webp"
+          src="/portrait/portrait-smiling-v3.webp"
           alt=""
           aria-hidden="true"
           fill
