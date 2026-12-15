@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# agent rules, skills, and local plans
+/.agents/
+/GEMINI.md
+/AGENTS.md
+/CLAUDE.md
+/project-plan/
