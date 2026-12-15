@@ -50,7 +50,7 @@ export function ContactSection() {
           <h2 className="text-3xl font-extrabold tracking-tight text-[#eaf0f6] sm:text-4xl">
             Got a project in mind?
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-[#8a96a3]">
+          <p className="mx-auto mt-3 max-w-md px-6 text-base leading-relaxed text-[#8a96a3] sm:px-0">
             Available for freelance builds, product work, and full-time roles.
             Send a message and tell me what you need.
           </p>

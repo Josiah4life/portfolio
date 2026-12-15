@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
@@ -9,6 +10,31 @@ import { PROJECTS } from "@/shared/constants/projects";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const project = PROJECTS.find((item) => item.slug === slug);
+  if (!project) {
+    return { title: "Project Not Found" };
+  }
+
+  return {
+    title: project.title,
+    description: project.summary,
+    openGraph: {
+      title: `${project.title} | Josiah Olaoye`,
+      description: project.summary,
+      images: [
+        {
+          url: project.previewMedia?.poster ?? "/about/josiah-park-background.webp",
+          alt: project.title,
+        },
+      ],
+    },
+  };
 }
 
 export default function ProjectCaseStudyPage({

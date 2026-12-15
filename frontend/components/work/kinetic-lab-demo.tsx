@@ -128,6 +128,8 @@ export function KineticLabDemo() {
 
         <form onSubmit={handleTestValidation} className="mt-4 space-y-3">
           <input
+            id="lab-email"
+            name="email"
             type="text"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -135,6 +137,8 @@ export function KineticLabDemo() {
             className="w-full rounded-xl border border-white/10 bg-[#080a0f] px-3.5 py-2.5 text-sm text-[#eaf0f6] placeholder:text-[#8a96a3]/60"
           />
           <input
+            id="lab-note"
+            name="budgetNote"
             type="text"
             value={budgetNote}
             onChange={(e) => setBudgetNote(e.target.value)}
