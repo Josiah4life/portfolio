@@ -14,12 +14,13 @@ export const CONTACT_INFO = {
   email: "Horluwasegun4life@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/josiah-olaoye",
   githubUrl: "https://github.com/Josiah4life",
+  cvUrl: "/cv/josiah-olaoye-fullstack.pdf",
 } as const;
 
 export const NAV_LINKS = [
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
-  { label: "Toolbox", href: "#skills" },
+  { label: "Stack", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -58,5 +59,86 @@ export const SERVICE_NEEDS: ServiceNeed[] = [
     phrase: "",
     hint: "Fixing an existing site, speeding up a slow page, or building something custom.",
     relatedTools: ["TypeScript", "Next.js", "Node.js", "Git", "Vercel"],
+  },
+];
+
+export type ExperienceCommit = {
+  id: string;
+  branch: string;
+  period: string;
+  role: string;
+  org: string;
+  summary: string;
+  accent: string;
+};
+
+export const EXPERIENCE_COMMITS: ExperienceCommit[] = [
+  {
+    id: "freelance",
+    branch: "main",
+    period: "2024 to Present",
+    role: "Full-Stack & Design Engineer",
+    org: "Independent / Freelance",
+    summary:
+      "I design and build custom websites, web apps, dashboards, and smooth animations with clean databases behind them.",
+    accent: "#4cc9ff",
+  },
+  {
+    id: "bsc",
+    branch: "education",
+    period: "2023",
+    role: "B.Sc. Computer Science",
+    org: "Adeleke University",
+    summary:
+      "Studied algorithms, relational databases, software engineering, and systems architecture.",
+    accent: "#ffb454",
+  },
+];
+
+export type ToolboxLane = {
+  category: string;
+  tools: string[];
+};
+
+export const TOOLBOX_LANES: ToolboxLane[] = [
+  {
+    category: "Frontend & Motion",
+    tools: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Motion",
+      "GSAP",
+      "Figma",
+    ],
+  },
+  {
+    category: "Backend & Data",
+    tools: [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "MongoDB",
+      "Python",
+      "Go",
+      "Zod",
+    ],
+  },
+  {
+    category: "Cloud & Shipping",
+    tools: [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Vercel",
+      "Git",
+      "GitHub",
+      "Postman",
+      "pnpm",
+    ],
   },
 ];

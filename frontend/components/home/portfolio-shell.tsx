@@ -1,8 +1,13 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { AboutSection } from "@/frontend/components/about/about-section";
+import { ContactSection } from "@/frontend/components/contact/contact-section";
 import { HeroSection } from "@/frontend/components/hero/hero-section";
 import { Navbar } from "@/frontend/components/layout/navbar";
+import { MobileFloatingNav } from "@/frontend/components/layout/mobile-floating-nav";
+import { ToolboxSection } from "@/frontend/components/toolbox/toolbox-section";
+import { SectionDivider } from "@/frontend/components/ui/section-divider";
 import { WorkSection } from "@/frontend/components/work/work-section";
 
 export function PortfolioShell() {
@@ -31,33 +36,20 @@ export function PortfolioShell() {
           onToggleNeed={handleToggleNeed}
         />
 
+        <SectionDivider />
         <WorkSection />
 
-        {/* Phase 3 sections will replace these anchors */}
+        <SectionDivider />
+        <AboutSection />
 
-        <section
-          id="about"
-          className="mx-auto max-w-6xl border-t border-white/10 px-5 py-20 sm:px-8"
-        >
-          <h2 className="text-3xl font-extrabold tracking-tight">About</h2>
-        </section>
+        <SectionDivider />
+        <ToolboxSection selectedNeeds={selectedNeeds} />
 
-        <section
-          id="skills"
-          className="mx-auto max-w-6xl border-t border-white/10 px-5 py-20 sm:px-8"
-        >
-          <h2 className="text-3xl font-extrabold tracking-tight">Toolbox</h2>
-        </section>
-
-        <section
-          id="contact"
-          className="mx-auto max-w-6xl border-t border-white/10 px-5 py-20 sm:px-8"
-        >
-          <h2 className="text-3xl font-extrabold tracking-tight">
-            Let’s Talk
-          </h2>
-        </section>
+        <SectionDivider />
+        <ContactSection />
       </main>
+
+      <MobileFloatingNav />
     </div>
   );
 }
