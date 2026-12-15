@@ -36,22 +36,14 @@ export default async function ProjectCaseStudyPage({
         </Link>
 
         <div className="mt-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <span
-              className="rounded-full border px-3 py-0.5 font-mono text-xs"
-              style={{
-                borderColor: project.accent,
-                color: project.accent,
-              }}
-            >
-              {project.status}
-            </span>
-            <span className="font-mono text-xs text-[#8a96a3]">
-              {project.tag}
-            </span>
-          </div>
+          <span
+            className="font-mono text-xs uppercase tracking-wider"
+            style={{ color: project.accent }}
+          >
+            {project.tag}
+          </span>
 
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
             {project.title}
           </h1>
           <p className="mt-2 font-mono text-sm text-[#8a96a3]">
@@ -60,6 +52,20 @@ export default async function ProjectCaseStudyPage({
           <p className="mt-5 text-lg leading-relaxed text-[#eaf0f6]/90">
             {project.summary}
           </p>
+
+          {project.liveUrl && (
+            <div className="mt-5">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0e1219] px-4 py-2 text-xs font-medium text-[#eaf0f6] transition-colors hover:border-[#4cc9ff] hover:text-[#4cc9ff]"
+              >
+                Visit live site
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          )}
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2">

@@ -40,17 +40,29 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "A 5-portal blood donation ecosystem connecting donors, blood banks, hospitals, and admins with strict role-based access.",
     role: "Full-Stack Engineer & System Architect",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Zod", "Tailwind CSS"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Zod",
+      "Tailwind CSS",
+      "Zustand",
+      "Motion",
+      "Cloudinary",
+      "Resend",
+    ],
     accent: "#ff5c77",
     surfaceTint: "rgba(255, 92, 119, 0.12)",
     challenge:
-      "Five different user groups needed isolated dashboards and real-time blood inventory tracking without exposing sensitive donor or hospital records across tenants.",
+      "Finding matching blood donors is still largely manual, relying on phone calls, group messages, and paper logs with no clear view of blood type compatibility, live bank stock, or whether a donor will actually show up. At the same time, patients, donors, hospitals, blood banks, and admins all need separate workflows without exposing private records.",
     solution:
-      "Built a multi-tenant Next.js + PostgreSQL architecture with Zod-validated APIs, QR-based donor verification, and indexed inventory queries.",
+      "Built a 5-portal Next.js and PostgreSQL platform connecting patients, donors, hospitals, blood banks, and admins in one flow. Requests move from approval to active matching and reservation automatically, with blood-type and genotype tracking, live inventory updates, and QR verification at check-in.",
     highlights: [
-      "5 isolated role portals: Admin, Users, Donors, Blood Banks, and Hospitals",
-      "Strict Role-Based Access Control (RBAC) with Zod validation at every boundary",
-      "QR scanner & pass generation for faster donation check-ins",
+      "5 isolated role portals for Patients/Users, Donors, Blood Banks, Hospitals, and Admins",
+      "Request and pledge lifecycle with 24-hour expiry and overflow conversion into bank inventory",
+      "QR and OTP verification so blood banks can confirm donations cleanly at check-in",
+      "Live blood unit inventory tracking with email notifications via Resend",
     ],
   },
   {
