@@ -39,7 +39,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     summary:
       "A 5-portal blood donation ecosystem connecting donors, blood banks, hospitals, and admins with strict role-based access.",
-    role: "Full-Stack Engineer & System Architect",
+    role: "Full-Stack & Design Engineer",
     stack: [
       "Next.js",
       "TypeScript",
@@ -79,18 +79,30 @@ export const PROJECTS: ProjectItem[] = [
     },
     summary:
       "A full-stack church platform built from scratch on Next.js for sermons, livestreams, events, study materials, and media management.",
-    role: "Full-Stack Developer & Designer",
-    stack: ["Next.js", "React", "TypeScript", "Prisma", "Cloudinary", "Tailwind CSS"],
+    role: "Full-Stack & Design Engineer",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Zod",
+      "Cloudinary",
+      "Tailwind CSS",
+      "Motion",
+      "Zustand",
+    ],
     accent: "#ffb454",
     surfaceTint: "rgba(255, 180, 84, 0.12)",
     challenge:
-      "The church needed one fast, mobile-friendly home where visitors can watch sermons, follow livestreams, and check upcoming programs while admins manage media effortlessly.",
+      "The church needed one fast, mobile-friendly home where visitors and members can watch sermons, follow livestreams, download study materials, and check upcoming programs, while church staff can update media and events without needing a developer.",
     solution:
-      "Built an integrated Next.js App Router platform with an admin dashboard, Cloudinary media pipelines, and clean SEO metadata.",
+      "Built a full-stack Next.js and PostgreSQL platform from scratch with public pages for sermons, livestreams, ministries, programs, and media, paired with an admin dashboard and Cloudinary upload pipeline for managing every section.",
     highlights: [
-      "Full-stack Next.js architecture with public portal and admin dashboard",
-      "Admin media management for sermons, study materials, programs, and gallery",
-      "SEO metadata, OpenGraph sharing, and Core Web Vitals tracking",
+      "Public portal for sermons, livestreams, ministries, programs, and media",
+      "Admin dashboard to publish and manage sermons, study materials, livestreams, events, and photo galleries",
+      "Cloudinary media optimization paired with PostgreSQL and Prisma data models",
+      "Structured SEO metadata, OpenGraph sharing, and Core Web Vitals tracking",
     ],
   },
   {
@@ -107,7 +119,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     summary:
       "A custom luxury streetwear storefront built from scratch on Next.js and PostgreSQL, with product variants, cart and wishlist flows, authenticity checks, and order management.",
-    role: "Full-Stack & UI Engineer",
+    role: "Full-Stack & Design Engineer",
     stack: [
       "Next.js",
       "React",
