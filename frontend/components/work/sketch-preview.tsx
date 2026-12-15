@@ -5,13 +5,179 @@ type SketchPreviewProps = {
   active: boolean;
 };
 
+function ProjectMiniScene({
+  slug,
+  accent,
+  surfaceTint,
+  active,
+}: {
+  slug: string;
+  accent: string;
+  surfaceTint: string;
+  active: boolean;
+}) {
+  if (slug === "hopeflow") {
+    return (
+      <div className="mx-auto my-auto w-full max-w-[88%] rounded-lg border border-white/10 bg-[#0e1219]/95 p-3.5">
+        <div className="mb-3 flex flex-wrap gap-1.5">
+          {["Donor", "Hospital", "Blood Bank", "Admin"].map((portal, i) => (
+            <span
+              key={portal}
+              className="rounded-md border px-2 py-0.5 font-mono text-[10px] transition-colors duration-300"
+              style={{
+                borderColor:
+                  i === 1 && active ? accent : "rgba(255,255,255,0.1)",
+                color: i === 1 && active ? accent : "#8a96a3",
+                backgroundColor: i === 1 && active ? surfaceTint : "transparent",
+              }}
+            >
+              {portal}
+            </span>
+          ))}
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {["O+", "A-", "B+"].map((group, idx) => (
+            <div
+              key={group}
+              className="rounded-md border border-white/10 bg-white/[0.02] p-2"
+            >
+              <span className="font-mono text-[10px] text-[#8a96a3]">
+                {group}
+              </span>
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{
+                    width: idx === 0 ? "82%" : idx === 1 ? "46%" : "68%",
+                    backgroundColor: active ? accent : "#6b7280",
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (slug === "goodwill") {
+    return (
+      <div className="mx-auto my-auto w-full max-w-[88%] rounded-lg border border-white/10 bg-[#0e1219]/95 p-3.5">
+        <div className="grid grid-cols-[1.2fr_0.8fr] gap-2.5">
+          <div
+            className="flex flex-col justify-between rounded-md border border-white/10 p-2.5 transition-colors duration-500"
+            style={{
+              backgroundColor: active ? surfaceTint : "rgba(255,255,255,0.02)",
+            }}
+          >
+            <span
+              className="w-fit rounded px-1.5 py-0.5 font-mono text-[9px] uppercase"
+              style={{
+                backgroundColor: "rgba(8,10,15,0.65)",
+                color: active ? accent : "#8a96a3",
+              }}
+            >
+              Sunday Live
+            </span>
+            <div className="mt-4 space-y-1.5">
+              <div className="h-2 w-4/5 rounded bg-white/25" />
+              <div className="h-1.5 w-3/5 rounded bg-white/15" />
+            </div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <div className="rounded-md border border-white/10 bg-white/[0.02] p-2">
+              <div className="h-1.5 w-10 rounded bg-white/20" />
+              <div className="mt-1.5 h-1.5 w-full rounded bg-white/10" />
+            </div>
+            <div className="rounded-md border border-white/10 bg-white/[0.02] p-2">
+              <div className="h-1.5 w-12 rounded bg-white/20" />
+              <div className="mt-1.5 h-1.5 w-4/5 rounded bg-white/10" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (slug === "yumeflow") {
+    return (
+      <div className="mx-auto my-auto w-full max-w-[88%] rounded-lg border border-white/10 bg-[#0e1219]/95 p-3.5">
+        <div className="grid grid-cols-2 gap-2.5">
+          {[0, 1].map((card) => (
+            <div
+              key={card}
+              className="rounded-md border border-white/10 bg-white/[0.02] p-2.5"
+            >
+              <div
+                className="h-12 rounded transition-colors duration-500"
+                style={{
+                  backgroundColor:
+                    card === 0 && active
+                      ? surfaceTint
+                      : "rgba(255,255,255,0.03)",
+                }}
+              />
+              <div className="mt-2 flex items-center justify-between">
+                <span className="h-1.5 w-12 rounded bg-white/25" />
+                <span
+                  className="h-1.5 w-6 rounded transition-colors duration-300"
+                  style={{
+                    backgroundColor: active ? accent : "rgba(255,255,255,0.18)",
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto my-auto w-full max-w-[88%] rounded-lg border border-white/10 bg-[#0e1219]/95 p-3.5">
+      <div className="flex items-center justify-between gap-4">
+        <svg viewBox="0 0 120 48" className="h-12 w-28 overflow-visible">
+          <path
+            d="M4,42 C28,42 32,8 116,8"
+            fill="none"
+            stroke={active ? accent : "#6b7280"}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            className="transition-colors duration-300"
+          />
+          <circle
+            cx="116"
+            cy="8"
+            r="3.5"
+            fill={active ? accent : "#6b7280"}
+            className="transition-colors duration-300"
+          />
+        </svg>
+        <div className="space-y-1.5 text-right font-mono text-[10px]">
+          <div
+            className="rounded border px-2 py-1 transition-colors duration-300"
+            style={{
+              borderColor: active ? accent : "rgba(255,255,255,0.12)",
+              color: active ? accent : "#8a96a3",
+              backgroundColor: active ? surfaceTint : "transparent",
+            }}
+          >
+            ease-out · 220ms
+          </div>
+          <div className="text-[#8a96a3]">Zod sanitized</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function SketchPreview({ project, active }: SketchPreviewProps) {
   return (
     <div
-      className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#0b0e14]"
+      className="relative aspect-[16/10] w-full overflow-hidden border-b border-dashed border-white/15 bg-[#0b0e14]"
       style={{
         backgroundImage:
-          "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+          "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
         backgroundSize: "24px 24px",
       }}
     >
@@ -19,96 +185,41 @@ export function SketchPreview({ project, active }: SketchPreviewProps) {
         className="pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out"
         style={{
           opacity: active ? 1 : 0,
-          background: `radial-gradient(circle at 75% 25%, ${project.surfaceTint}, transparent 68%)`,
+          background: `radial-gradient(circle at 75% 25%, ${project.surfaceTint}, transparent 70%)`,
         }}
       />
 
       <div
-        className={`relative z-10 flex h-full w-full flex-col justify-between p-5 transition-all duration-500 ease-out ${
+        className={`relative z-10 flex h-full w-full flex-col justify-between p-4 transition-all duration-500 ease-out ${
           active ? "grayscale-0 saturate-100" : "grayscale saturate-0"
         }`}
       >
         <div className="flex items-center justify-between">
           <span
-            className="rounded-full border px-2.5 py-0.5 font-mono text-[11px] transition-colors duration-300"
+            className="rounded-md border px-2 py-0.5 font-mono text-[11px] transition-colors duration-300"
             style={{
               borderColor: active
                 ? project.accent
                 : "rgba(255, 255, 255, 0.14)",
               color: active ? project.accent : "#8a96a3",
-              backgroundColor: "rgba(8, 10, 15, 0.72)",
+              backgroundColor: "rgba(8, 10, 15, 0.78)",
             }}
           >
             {project.status}
           </span>
-
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-white/15" />
-            <span className="h-2 w-2 rounded-full bg-white/15" />
-            <span
-              className="h-2 w-2 rounded-full transition-colors duration-300"
-              style={{
-                backgroundColor: active
-                  ? project.accent
-                  : "rgba(255, 255, 255, 0.2)",
-              }}
-            />
-          </div>
-        </div>
-
-        {/* Wireframe-to-color UI miniature */}
-        <div className="mx-auto my-auto w-full max-w-[88%] rounded-xl border border-white/10 bg-[#0e1219]/90 p-3.5 shadow-lg transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
-          <div className="mb-3 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span
-                className="h-2.5 w-2.5 rounded-sm transition-colors duration-300"
-                style={{
-                  backgroundColor: active ? project.accent : "#4b5563",
-                }}
-              />
-              <span className="font-mono text-xs font-medium text-[#eaf0f6]">
-                {project.title}
-              </span>
-            </div>
-            <span className="h-2 w-12 rounded-full bg-white/10" />
-          </div>
-
-          <div className="grid grid-cols-3 gap-2">
-            <div
-              className="col-span-2 h-14 rounded-lg border border-white/10 p-2 transition-colors duration-500"
-              style={{
-                backgroundColor: active
-                  ? project.surfaceTint
-                  : "rgba(255,255,255,0.03)",
-              }}
-            >
-              <div
-                className="h-2 w-16 rounded-full transition-colors duration-300"
-                style={{
-                  backgroundColor: active
-                    ? project.accent
-                    : "rgba(255,255,255,0.22)",
-                }}
-              />
-              <div className="mt-2 h-1.5 w-24 rounded-full bg-white/15" />
-              <div className="mt-1.5 h-1.5 w-14 rounded-full bg-white/10" />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="h-6 rounded-md border border-white/10 bg-white/[0.03]" />
-              <div className="h-6 rounded-md border border-white/10 bg-white/[0.03]" />
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between text-[11px] font-mono text-[#8a96a3]">
-          <span>{project.tag}</span>
-          <span
-            className="transition-opacity duration-300"
-            style={{ opacity: active ? 1 : 0.45 }}
-          >
-            {project.stack.slice(0, 3).join(" · ")}
+          <span className="font-mono text-[11px] text-[#8a96a3]">
+            {project.tag}
           </span>
         </div>
+
+        <ProjectMiniScene
+          slug={project.slug}
+          accent={project.accent}
+          surfaceTint={project.surfaceTint}
+          active={active}
+        />
+
+        <div className="h-1" />
       </div>
     </div>
   );

@@ -185,7 +185,7 @@ export function HeroSection({
 
     return {
       replyText: what
-        ? `Nice: ${what}. Tell me a bit about it on WhatsApp.`
+        ? `Sounds good: ${what}. Tell me a bit about it on WhatsApp.`
         : "Sounds interesting. Tell me about it on WhatsApp.",
       whatsappHref: `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
         msg
@@ -217,13 +217,13 @@ export function HeroSection({
       </div>
 
       <div
-        className={`mx-auto w-full max-w-[34rem] transition-opacity duration-500 lg:mx-0 ${
+        className={`mx-auto w-full max-w-[34rem] transition-opacity duration-500 md:max-w-3xl lg:mx-0 lg:max-w-[34rem] ${
           introDone
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
       >
-        <div className="mb-4 flex flex-wrap items-center justify-center gap-3 text-sm text-[#8a96a3] lg:justify-start">
+        <div className="mb-4 flex flex-wrap items-center justify-center gap-3 text-sm text-[#8a96a3] md:justify-start">
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5 text-[#4cc9ff]" aria-hidden="true" />
             {CONTACT_INFO.location}
@@ -233,11 +233,12 @@ export function HeroSection({
           </span>
         </div>
 
-        <div className="relative rounded-3xl border border-white/10 bg-[#0e1219] p-6">
-          <span
-            aria-hidden="true"
-            className="absolute -top-[9px] left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-white/10 bg-[#0e1219] lg:-left-[9px] lg:top-14 lg:translate-x-0 lg:-rotate-45 lg:border-b lg:border-t-0"
-          />
+        <div className="md:grid md:grid-cols-[1.15fr_0.85fr] md:items-start md:gap-6 lg:block">
+          <div className="relative rounded-2xl border border-white/10 bg-[#0e1219] p-6">
+            <span
+              aria-hidden="true"
+              className="absolute -top-[9px] left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-white/10 bg-[#0e1219] lg:-left-[9px] lg:top-14 lg:translate-x-0 lg:-rotate-45 lg:border-b lg:border-t-0"
+            />
 
           <div className="mb-3.5 flex items-center gap-3">
             <Image
@@ -297,11 +298,12 @@ export function HeroSection({
           </p>
         </div>
 
-        <div
-          className={`mt-5 transition-opacity duration-300 ${
-            chipsVisible ? "opacity-100 visible" : "opacity-0 invisible"
-          }`}
-        >
+        <div className="mt-5 md:mt-0 lg:mt-5">
+          <div
+            className={`transition-opacity duration-300 ${
+              chipsVisible ? "opacity-100 visible" : "opacity-0 invisible"
+            }`}
+          >
           <p className="mb-3 text-lg text-[#eaf0f6]">
             {selectedNeeds.length > 0 ? (
               "Pick as many as you like."
@@ -349,38 +351,40 @@ export function HeroSection({
           </div>
         </div>
 
-        {selectedNeeds.length > 0 && (
-          <div className="chip-enter mt-5 max-w-[34rem]">
-            <p className="mb-2 text-base text-[#eaf0f6]">{replyText}</p>
-            {lastHint && (
-              <p className="mb-3.5 text-sm text-[#8a96a3]">{lastHint}</p>
-            )}
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-6 py-3 text-sm font-semibold text-[#06140b] transition-transform duration-200 hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.97]"
-              >
-                <Image
-                  src="/icons/whatsapp.svg"
-                  alt=""
-                  width={18}
-                  height={18}
-                  className="h-[18px] w-[18px]"
-                />
-                Message me on WhatsApp
-              </a>
-              <a
-                href={mailHref}
-                className="text-sm text-[#8a96a3] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#eaf0f6]"
-              >
-                or send an email
-              </a>
+          {selectedNeeds.length > 0 && (
+            <div className="chip-enter mt-5 max-w-[34rem]">
+              <p className="mb-2 text-base text-[#eaf0f6]">{replyText}</p>
+              {lastHint && (
+                <p className="mb-3.5 text-sm text-[#8a96a3]">{lastHint}</p>
+              )}
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-6 py-3 text-sm font-semibold text-[#06140b] transition-transform duration-200 hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.97]"
+                >
+                  <Image
+                    src="/icons/whatsapp.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="h-[18px] w-[18px]"
+                  />
+                  Message me on WhatsApp
+                </a>
+                <a
+                  href={mailHref}
+                  className="text-sm text-[#8a96a3] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#eaf0f6]"
+                >
+                  or send an email
+                </a>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
+    </div>
 
       {!introDone && (
         <button

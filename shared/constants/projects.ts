@@ -41,20 +41,20 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "goodwill",
     title: "GoodWill Baptist Church",
-    tag: "Community Platform Redesign",
+    tag: "Community Platform",
     status: "Case Study",
     summary:
-      "A ground-up redesign replacing an older Vite/Express site with a faster Next.js platform for sermons, events, livestreams, and media.",
-    role: "Lead Developer & Designer",
+      "A full-stack church platform built from scratch on Next.js for sermons, livestreams, events, study materials, and media management.",
+    role: "Full-Stack Developer & Designer",
     stack: ["Next.js", "React", "TypeScript", "Prisma", "Cloudinary", "Tailwind CSS"],
     accent: "#ffb454",
     surfaceTint: "rgba(255, 180, 84, 0.12)",
     challenge:
-      "The legacy site split frontend and backend across separate servers, felt dated on mobile, and made updating sermons and gallery media cumbersome for admins.",
+      "The church needed one fast, mobile-friendly home where visitors can watch sermons, follow livestreams, and check upcoming programs while admins manage media effortlessly.",
     solution:
-      "Unified the app on Next.js App Router with an integrated admin dashboard, Cloudinary media pipelines, and cleaner mobile-first navigation.",
+      "Built an integrated Next.js App Router platform with an admin dashboard, Cloudinary media pipelines, and clean SEO metadata.",
     highlights: [
-      "Unified Next.js full-stack build replacing separate Vite + Express repos",
+      "Full-stack Next.js architecture with public portal and admin dashboard",
       "Admin media management for sermons, study materials, programs, and gallery",
       "SEO metadata, OpenGraph sharing, and Core Web Vitals tracking",
     ],
@@ -65,19 +65,19 @@ export const PROJECTS: ProjectItem[] = [
     tag: "Luxury E-Commerce",
     status: "In Progress",
     summary:
-      "An editorial storefront for luxury footwear and apparel built from scratch with custom Server Actions, security checks, and motion.",
+      "A custom luxury streetwear storefront built from scratch with social commerce feeds, admin order management, and Paystack/Flutterwave payments.",
     role: "Full-Stack & UI Engineer",
     stack: ["Next.js", "TypeScript", "Motion", "Prisma", "PostgreSQL", "Resend"],
     accent: "#4cc9ff",
     surfaceTint: "rgba(76, 201, 255, 0.12)",
     challenge:
-      "Most e-commerce templates feel generic and rely on heavy third-party storefront SDKs that limit custom interaction and security control.",
+      "Most e-commerce builds rely on Shopify or WordPress templates that limit custom interactions, social storytelling, and full ownership of the checkout and admin flow.",
     solution:
-      "Engineered a custom storefront with runtime Zod parsing, CSRF verification, email token flows via Resend, and interactive product inspection views.",
+      "Engineered a ground-up Next.js + PostgreSQL storefront with Instagram/TikTok social integration, full inventory and order fulfillment tools, CSRF/Zod security, and automated confirmation emails.",
     highlights: [
-      "Zero third-party storefront lock-in—custom cart, filtering, and auth",
-      "CSRF protection, typed error handling, and transactional Server Actions",
-      "Structured JSON-LD product metadata and Lighthouse-tuned asset loading",
+      "Built 100% from scratch with zero Shopify, WordPress, or template lock-in",
+      "Planned Instagram and TikTok social feeds, Paystack/Flutterwave payments, and full admin order management",
+      "CSRF protection, typed error handling, structured JSON-LD SEO, and Resend email flows",
     ],
   },
   {

@@ -73,13 +73,13 @@ export default async function ProjectCaseStudyPage({
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div className="rounded-3xl border border-white/10 bg-[#0e1219] p-6">
+          <div className="rounded-xl border border-white/10 bg-[#0e1219] p-6">
             <h2 className="text-lg font-bold text-[#eaf0f6]">The Challenge</h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[#8a96a3]">
               {project.challenge}
             </p>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-[#0e1219] p-6">
+          <div className="rounded-xl border border-white/10 bg-[#0e1219] p-6">
             <h2 className="text-lg font-bold text-[#eaf0f6]">What I Built</h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[#8a96a3]">
               {project.solution}
@@ -87,7 +87,7 @@ export default async function ProjectCaseStudyPage({
           </div>
         </div>
 
-        <div className="mt-6 rounded-3xl border border-white/10 bg-[#0e1219] p-6">
+        <div className="mt-6 rounded-xl border border-white/10 bg-[#0e1219] p-6">
           <h2 className="text-lg font-bold text-[#eaf0f6]">Key Highlights</h2>
           <ul className="mt-4 space-y-3">
             {project.highlights.map((item) => (
@@ -108,7 +108,7 @@ export default async function ProjectCaseStudyPage({
 
         {project.slug === "kinetic-ui-lab" && <KineticLabDemo />}
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/10 bg-[#0e1219] p-6">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0e1219] p-6">
           <div>
             <h2 className="text-lg font-bold text-[#eaf0f6]">
               Want something built with this level of care?

@@ -38,14 +38,14 @@ export function KineticLabDemo() {
 
     setValidationOk(true);
     setValidationResult(
-      "Validated cleanly—no internal stack details or raw errors ever exposed."
+      "Validated cleanly. No internal stack details or raw errors are ever exposed."
     );
   };
 
   return (
     <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
       {/* Tactile motion curve comparison */}
-      <div className="rounded-3xl border border-white/10 bg-[#0e1219] p-6">
+      <div className="rounded-xl border border-white/10 bg-[#0e1219] p-6">
         <h3 className="text-lg font-bold text-[#eaf0f6]">
           1. Motion Easing Feel
         </h3>
@@ -71,7 +71,7 @@ export function KineticLabDemo() {
           ))}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-white/10 bg-[#080a0f] p-5">
+        <div className="mt-6 rounded-lg border border-white/10 bg-[#080a0f] p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono text-xs text-[#8a96a3]">
               Preview drawer
@@ -97,13 +97,13 @@ export function KineticLabDemo() {
                       ? { duration: 0.26, ease: [0.22, 1, 0.36, 1] }
                       : { duration: 0.35, ease: "linear" }
                 }
-                className="rounded-xl border border-[#5ce1a6]/30 bg-[#0e1219] p-4"
+                className="rounded-lg border border-[#5ce1a6]/30 bg-[#0e1219] p-4"
               >
                 <p className="text-sm font-semibold text-[#eaf0f6]">
                   Starts at scale(0.95), never scale(0)
                 </p>
                 <p className="mt-0.5 text-xs text-[#8a96a3]">
-                  Mode: {curve} — responsive and interruptible.
+                  Mode: {curve}. Responsive and interruptible.
                 </p>
               </motion.div>
             )}
@@ -112,12 +112,12 @@ export function KineticLabDemo() {
       </div>
 
       {/* Typed error boundary demo */}
-      <div className="rounded-3xl border border-white/10 bg-[#0e1219] p-6">
+      <div className="rounded-xl border border-white/10 bg-[#0e1219] p-6">
         <h3 className="text-lg font-bold text-[#eaf0f6]">
           2. Zero-Leakage Validation
         </h3>
         <p className="mt-1 text-sm text-[#8a96a3]">
-          Try submitting invalid inputs below—all feedback is sanitized through
+          Try submitting invalid inputs below. All feedback is sanitized through
           typed custom errors and Zod.
         </p>
 

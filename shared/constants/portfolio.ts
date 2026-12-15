@@ -28,7 +28,7 @@ export const SERVICE_NEEDS: ServiceNeed[] = [
     id: "website",
     label: "Website",
     phrase: "a website",
-    hint: "Fast, custom-designed site built around your brand—not a cookie-cutter template.",
+    hint: "A fast, custom site built around your brand, not a generic template.",
     relatedTools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion", "Figma"],
   },
   {
@@ -56,7 +56,7 @@ export const SERVICE_NEEDS: ServiceNeed[] = [
     id: "other",
     label: "Something else",
     phrase: "",
-    hint: "Fixing an existing build, speeding up a slow site, or scoping something custom.",
+    hint: "Fixing an existing site, speeding up a slow page, or building something custom.",
     relatedTools: ["TypeScript", "Next.js", "Node.js", "Git", "Vercel"],
   },
 ];
