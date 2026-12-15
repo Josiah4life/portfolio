@@ -35,16 +35,6 @@ export function AboutSection() {
           onPointerLeave={handlePointerLeave}
           className="group relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden lg:mx-0"
         >
-          {/* Soft studio backlight so dark shirt separates cleanly from #080a0f */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 42%, rgba(76, 201, 255, 0.13), rgba(255, 180, 84, 0.05) 42%, transparent 68%)",
-            }}
-          />
-
           <div
             className="relative h-full w-full transition-transform duration-300 ease-out"
             style={{
