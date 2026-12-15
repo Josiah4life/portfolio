@@ -14,25 +14,46 @@ export function AboutSection() {
       className="mx-auto max-w-6xl px-5 py-20 sm:px-8"
     >
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        {/* Park photo + smiling cutout layered portrait */}
+        {/* Clean cutout on dark blueprint grid */}
         <div className="group relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden rounded-xl border border-dashed border-white/15 bg-[#0e1219] lg:mx-0">
-          <Image
-            src="/about/josiah-park-background.webp"
-            alt="Park background"
-            fill
-            sizes="(max-width: 1024px) 380px, 420px"
-            className="object-cover opacity-85 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
+          {/* Corner ticks */}
+          <span aria-hidden="true" className="pointer-events-none absolute -left-px -top-px z-20 h-3 w-3 rounded-tl-xl border-l-2 border-t-2 border-white/25" />
+          <span aria-hidden="true" className="pointer-events-none absolute -right-px -top-px z-20 h-3 w-3 rounded-tr-xl border-r-2 border-t-2 border-white/25" />
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px z-20 h-3 w-3 rounded-bl-xl border-b-2 border-l-2 border-white/25" />
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px z-20 h-3 w-3 rounded-br-xl border-b-2 border-r-2 border-white/25" />
+
+          {/* Blueprint grid */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#080a0f]/85 via-transparent to-[#080a0f]/20"
+            className="pointer-events-none absolute inset-0 opacity-60"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+            }}
           />
+
+          {/* Subtle rim glow so dark shirt separates cleanly */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at 50% 42%, rgba(76, 201, 255, 0.14), rgba(255, 180, 84, 0.05) 45%, transparent 72%)",
+            }}
+          />
+
           <Image
             src="/about/josiah-smiling-cutout.webp"
-            alt="Josiah Olaoye smiling"
+            alt="Josiah Olaoye"
             fill
             sizes="(max-width: 1024px) 380px, 420px"
-            className="z-10 object-contain object-bottom transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02]"
+            className="z-10 object-contain object-bottom pt-4 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-[#0e1219] via-[#0e1219]/60 to-transparent"
           />
         </div>
 
