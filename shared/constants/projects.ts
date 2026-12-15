@@ -98,6 +98,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "YumeFlow",
     tag: "Luxury E-Commerce",
     status: "In Progress",
+    liveUrl: "https://yume-flow-five.vercel.app/",
     previewMedia: {
       webm: "/record-site/yumeflow/yumeflow.webm",
       mp4: "/record-site/yumeflow/yumeflow.mp4",
@@ -105,19 +106,31 @@ export const PROJECTS: ProjectItem[] = [
       playbackRate: 1,
     },
     summary:
-      "A custom luxury streetwear storefront built from scratch with social commerce feeds, admin order management, and Paystack/Flutterwave payments.",
+      "A custom luxury streetwear storefront built from scratch on Next.js and PostgreSQL, with product variants, cart and wishlist flows, authenticity checks, and order management.",
     role: "Full-Stack & UI Engineer",
-    stack: ["Next.js", "TypeScript", "Motion", "Prisma", "PostgreSQL", "Resend"],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Zod",
+      "Tailwind CSS",
+      "Motion",
+      "Resend",
+      "Zustand",
+    ],
     accent: "#4cc9ff",
     surfaceTint: "rgba(76, 201, 255, 0.12)",
     challenge:
-      "Most e-commerce builds rely on Shopify or WordPress templates that limit custom interactions, social storytelling, and full ownership of the checkout and admin flow.",
+      "Most e-commerce builds rely on Shopify or WordPress templates that limit custom brand storytelling, product variant control, and ownership over checkout, support, and order workflows.",
     solution:
-      "Engineered a ground-up Next.js + PostgreSQL storefront with Instagram/TikTok social integration, full inventory and order fulfillment tools, CSRF/Zod security, and automated confirmation emails.",
+      "Built a custom Next.js and PostgreSQL storefront from scratch with shop, brand story, authenticity, and support pages, backed by a full commerce schema for variants, carts, wishlists, coupons, returns, and Resend email notifications.",
     highlights: [
-      "Built 100% from scratch with zero Shopify, WordPress, or template lock-in",
-      "Planned Instagram and TikTok social feeds, Paystack/Flutterwave payments, and full admin order management",
-      "CSRF protection, typed error handling, structured JSON-LD SEO, and Resend email flows",
+      "Built 100% from scratch on Next.js and PostgreSQL with zero template lock-in",
+      "Full commerce schema covering product variants, categories, reviews, coupons, and wishlists",
+      "Built-in customer support tickets, return requests, and authenticity verification pages",
+      "Next up: Paystack and Flutterwave checkout plus live Instagram and TikTok feed integration",
     ],
   },
   {
