@@ -1,14 +1,33 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, GitBranch } from "lucide-react";
 import { CONTACT_INFO, EXPERIENCE_COMMITS } from "@/shared/constants/portfolio";
 
 export function AboutSection() {
   const [activeId, setActiveId] = useState(EXPERIENCE_COMMITS[0].id);
+  const [inView, setInView] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const cardRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -25,15 +44,19 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="mx-auto max-w-6xl px-5 py-20 sm:px-8"
+      className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16"
     >
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        {/* Open studio cutout */}
+      <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[0.82fr_1.18fr] md:gap-10 lg:gap-14">
+        {/* Open studio cutout with scroll-in rise & color warm-up */}
         <div
           ref={cardRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          className="group relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden lg:mx-0"
+          className={`group relative mx-auto h-[340px] w-full max-w-[320px] overflow-hidden transition-all duration-700 ease-out sm:h-[380px] sm:max-w-[350px] md:mx-0 md:h-[430px] md:max-w-none ${
+            inView
+              ? "translate-y-0 opacity-100"
+              : "translate-y-7 opacity-0"
+          }`}
         >
           <div
             className="relative h-full w-full transition-transform duration-300 ease-out"
@@ -45,14 +68,16 @@ export function AboutSection() {
               src="/about/josiah-smiling-cutout.webp"
               alt="Josiah Olaoye"
               fill
-              sizes="(max-width: 1024px) 380px, 420px"
-              className="object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              sizes="(max-width: 768px) 350px, 420px"
+              className={`object-contain object-top transition-all duration-700 ease-out group-hover:scale-[1.03] ${
+                inView ? "grayscale-0 saturate-100" : "grayscale-[60%] saturate-50"
+              }`}
             />
           </div>
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080a0f] via-[#080a0f]/65 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080a0f] via-[#080a0f]/70 to-transparent"
           />
         </div>
 

@@ -84,6 +84,16 @@ export const EXPERIENCE_COMMITS: ExperienceCommit[] = [
     accent: "#4cc9ff",
   },
   {
+    id: "security",
+    branch: "security",
+    period: "2023 to 2024",
+    role: "Enterprise Security Intern (NYSC)",
+    org: "Ministry of Science & Technology, Lagos",
+    summary:
+      "Supported IT security frameworks, ran vulnerability and accessibility checks on internal web portals, and helped enforce data protection policies.",
+    accent: "#5ce1a6",
+  },
+  {
     id: "bsc",
     branch: "education",
     period: "2023",

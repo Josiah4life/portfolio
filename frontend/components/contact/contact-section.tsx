@@ -45,7 +45,7 @@ export function ContactSection() {
 
   return (
     <>
-      <section id="contact" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+      <section id="contact" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
         <div className="relative rounded-xl border border-dashed border-white/15 bg-[#0e1219] p-6 sm:p-10">
           {/* Architectural corner ticks */}
           <span aria-hidden="true" className="pointer-events-none absolute -left-px -top-px h-3 w-3 rounded-tl-xl border-l-2 border-t-2 border-white/25" />

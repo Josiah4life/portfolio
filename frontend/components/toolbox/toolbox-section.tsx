@@ -20,7 +20,7 @@ export function ToolboxSection({ selectedNeeds }: ToolboxSectionProps) {
   }, [selectedNeeds]);
 
   return (
-    <section id="skills" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+    <section id="skills" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
       <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <h2 className="text-3xl font-extrabold tracking-tight text-[#eaf0f6] sm:text-4xl">
           Tech stack
