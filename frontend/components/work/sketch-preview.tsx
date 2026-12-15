@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ProjectItem } from "@/shared/constants/projects";
 
 type SketchPreviewProps = {
@@ -180,38 +180,79 @@ function ProjectMiniScene({
     );
   }
 
+  return <KineticCardPreview accent={accent} surfaceTint={surfaceTint} active={active} />;
+}
+
+function KineticCardPreview({
+  accent,
+  surfaceTint,
+  active,
+}: {
+  accent: string;
+  surfaceTint: string;
+  active: boolean;
+}) {
+  const [mode, setMode] = useState<"ease-out" | "spring">("ease-out");
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    if (!active) return;
+    const id = window.setInterval(() => {
+      setTick((t) => (t + 1) % 2);
+    }, 1800);
+    return () => window.clearInterval(id);
+  }, [active]);
+
+  const path =
+    mode === "ease-out"
+      ? "M4,42 C28,42 32,8 116,8"
+      : "M4,42 C24,42 38,-4 72,14 C92,24 102,6 116,8";
+
   return (
     <div className="mx-auto my-auto w-full max-w-[88%] rounded-lg border border-white/10 bg-[#0e1219]/95 p-3.5">
       <div className="flex items-center justify-between gap-4">
         <svg viewBox="0 0 120 48" className="h-12 w-28 overflow-visible">
           <path
-            d="M4,42 C28,42 32,8 116,8"
+            d={path}
             fill="none"
             stroke={active ? accent : "#6b7280"}
             strokeWidth="2.5"
             strokeLinecap="round"
-            className="transition-colors duration-300"
+            className="transition-all duration-300"
           />
           <circle
-            cx="116"
-            cy="8"
-            r="3.5"
+            cx={tick === 0 ? 4 : 116}
+            cy={tick === 0 ? 42 : 8}
+            r="4"
             fill={active ? accent : "#6b7280"}
-            className="transition-colors duration-300"
+            className="transition-all duration-700"
+            style={{
+              transitionTimingFunction:
+                mode === "ease-out"
+                  ? "cubic-bezier(0.22, 1, 0.36, 1)"
+                  : "cubic-bezier(0.34, 1.56, 0.64, 1)",
+            }}
           />
         </svg>
+
         <div className="space-y-1.5 text-right font-mono text-[10px]">
-          <div
-            className="rounded border px-2 py-1 transition-colors duration-300"
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setMode((prev) => (prev === "ease-out" ? "spring" : "ease-out"));
+            }}
+            className="cursor-pointer rounded border px-2 py-1 transition-colors duration-300"
             style={{
               borderColor: active ? accent : "rgba(255,255,255,0.12)",
               color: active ? accent : "#8a96a3",
               backgroundColor: active ? surfaceTint : "transparent",
             }}
           >
-            ease-out, 220ms
-          </div>
-          <div className="text-[#8a96a3]">Zod sanitized</div>
+            {mode === "ease-out" ? "ease-out · 220ms" : "spring · bouncy"}
+          </button>
+          <div className="text-[#8a96a3]">Tap to switch · Zod</div>
         </div>
       </div>
     </div>

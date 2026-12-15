@@ -152,7 +152,7 @@ export const PROJECTS: ProjectItem[] = [
     status: "Interactive Concept",
     featured: true,
     summary:
-      "A live interactive playground demonstrating how I pair smooth, interruptible UI motion with zero-leakage server validation.",
+      "An interactive playground inside this site where you can test cloth physics, particle canvases, motion curves, and safe form validation live.",
     role: "Design Engineer",
     stack: ["Next.js", "Motion", "GSAP", "TypeScript", "Zod"],
     accent: "#5ce1a6",
