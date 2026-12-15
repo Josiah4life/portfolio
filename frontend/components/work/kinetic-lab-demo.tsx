@@ -4,6 +4,8 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { z } from "zod";
 import { RequestValidationError, toActionError } from "@/backend/lib/errors";
+import { ClothWarpCard } from "@/frontend/components/work/cloth-warp-card";
+import { ParticleFieldCanvas } from "@/frontend/components/work/particle-field-canvas";
 
 const DemoInquirySchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
@@ -44,10 +46,13 @@ export function KineticLabDemo() {
 
   return (
     <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <ClothWarpCard />
+      <ParticleFieldCanvas />
+
       {/* Tactile motion curve comparison */}
       <div className="rounded-xl border border-white/10 bg-[#0e1219] p-6">
         <h3 className="text-lg font-bold text-[#eaf0f6]">
-          1. Motion Easing Feel
+          3. Motion Easing Feel
         </h3>
         <p className="mt-1 text-sm text-[#8a96a3]">
           Compare how UI entrances feel when you switch from robotic linear
@@ -114,7 +119,7 @@ export function KineticLabDemo() {
       {/* Typed error boundary demo */}
       <div className="rounded-xl border border-white/10 bg-[#0e1219] p-6">
         <h3 className="text-lg font-bold text-[#eaf0f6]">
-          2. Zero-Leakage Validation
+          4. Zero-Leakage Validation
         </h3>
         <p className="mt-1 text-sm text-[#8a96a3]">
           Try submitting invalid inputs below. All feedback is sanitized through

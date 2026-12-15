@@ -1,9 +1,56 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import type { ProjectItem } from "@/shared/constants/projects";
 
 type SketchPreviewProps = {
   project: ProjectItem;
   active: boolean;
 };
+
+function RecordedSiteFrame({
+  project,
+  active,
+}: {
+  project: ProjectItem;
+  active: boolean;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const media = project.previewMedia;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !media) return;
+    video.playbackRate = media.playbackRate ?? 1;
+  }, [media]);
+
+  if (!media) return null;
+
+  return (
+    <div className="mx-auto my-auto flex h-full w-full max-w-[84%] items-center justify-center">
+      <div
+        className="relative h-full w-full overflow-hidden rounded-lg border bg-[#080a0f] shadow-xl transition-colors duration-300"
+        style={{
+          borderColor: active ? project.accent : "rgba(255,255,255,0.14)",
+        }}
+      >
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={media.poster}
+          className="h-full w-full object-cover object-top"
+        >
+          <source src={media.webm} type="video/webm" />
+          <source src={media.mp4} type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  );
+}
 
 function ProjectMiniScene({
   slug,
@@ -162,7 +209,7 @@ function ProjectMiniScene({
               backgroundColor: active ? surfaceTint : "transparent",
             }}
           >
-            ease-out · 220ms
+            ease-out, 220ms
           </div>
           <div className="text-[#8a96a3]">Zod sanitized</div>
         </div>
@@ -190,36 +237,20 @@ export function SketchPreview({ project, active }: SketchPreviewProps) {
       />
 
       <div
-        className={`relative z-10 flex h-full w-full flex-col justify-between p-4 transition-all duration-500 ease-out ${
+        className={`relative z-10 flex h-full w-full items-center justify-center p-5 transition-all duration-500 ease-out ${
           active ? "grayscale-0 saturate-100" : "grayscale saturate-0"
         }`}
       >
-        <div className="flex items-center justify-between">
-          <span
-            className="rounded-md border px-2 py-0.5 font-mono text-[11px] transition-colors duration-300"
-            style={{
-              borderColor: active
-                ? project.accent
-                : "rgba(255, 255, 255, 0.14)",
-              color: active ? project.accent : "#8a96a3",
-              backgroundColor: "rgba(8, 10, 15, 0.78)",
-            }}
-          >
-            {project.status}
-          </span>
-          <span className="font-mono text-[11px] text-[#8a96a3]">
-            {project.tag}
-          </span>
-        </div>
-
-        <ProjectMiniScene
-          slug={project.slug}
-          accent={project.accent}
-          surfaceTint={project.surfaceTint}
-          active={active}
-        />
-
-        <div className="h-1" />
+        {project.previewMedia ? (
+          <RecordedSiteFrame project={project} active={active} />
+        ) : (
+          <ProjectMiniScene
+            slug={project.slug}
+            accent={project.accent}
+            surfaceTint={project.surfaceTint}
+            active={active}
+          />
+        )}
       </div>
     </div>
   );

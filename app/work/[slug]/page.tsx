@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { TechPill } from "@/frontend/components/ui/tech-pill";
 import { KineticLabDemo } from "@/frontend/components/work/kinetic-lab-demo";
 import { CONTACT_INFO } from "@/shared/constants/portfolio";
 import { PROJECTS } from "@/shared/constants/projects";
@@ -63,12 +64,7 @@ export default async function ProjectCaseStudyPage({
 
         <div className="mt-8 flex flex-wrap gap-2">
           {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-white/10 bg-[#0e1219] px-3 py-1 font-mono text-xs text-[#8a96a3]"
-            >
-              {tech}
-            </span>
+            <TechPill key={tech} name={tech} />
           ))}
         </div>
 

@@ -1,3 +1,10 @@
+export type ProjectPreviewMedia = {
+  webm: string;
+  mp4: string;
+  poster: string;
+  playbackRate?: number;
+};
+
 export type ProjectItem = {
   slug: string;
   title: string;
@@ -9,6 +16,7 @@ export type ProjectItem = {
   accent: string;
   surfaceTint: string;
   liveUrl?: string;
+  previewMedia?: ProjectPreviewMedia;
   featured?: boolean;
   challenge: string;
   solution: string;
@@ -41,8 +49,15 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "goodwill",
     title: "GoodWill Baptist Church",
-    tag: "Community Platform",
-    status: "Case Study",
+    tag: "Church Platform",
+    status: "Live",
+    liveUrl: "https://www.goodwillbaptistchurchogba.org.ng/",
+    previewMedia: {
+      webm: "/record-site/goodwill/goodwillbaptistchurch.webm",
+      mp4: "/record-site/goodwill/goodwillbaptistchurch.mp4",
+      poster: "/record-site/goodwill/goodwillbaptistchurch.jpg",
+      playbackRate: 1,
+    },
     summary:
       "A full-stack church platform built from scratch on Next.js for sermons, livestreams, events, study materials, and media management.",
     role: "Full-Stack Developer & Designer",

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { TechPill } from "@/frontend/components/ui/tech-pill";
 import { SketchPreview } from "@/frontend/components/work/sketch-preview";
 import { PROJECTS } from "@/shared/constants/projects";
 
@@ -111,12 +112,7 @@ export function WorkSection() {
 
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-white/10 bg-white/[0.02] px-2 py-0.5 font-mono text-[11px] text-[#8a96a3]"
-                    >
-                      {tech}
-                    </span>
+                    <TechPill key={tech} name={tech} />
                   ))}
                 </div>
 
