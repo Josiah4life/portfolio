@@ -113,7 +113,7 @@ export function ContactSection() {
               View CV
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <a
+            {/* <a
               href={CONTACT_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -121,7 +121,7 @@ export function ContactSection() {
             >
               GitHub
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            </a> */}
             <a
               href={CONTACT_INFO.linkedinUrl}
               target="_blank"
