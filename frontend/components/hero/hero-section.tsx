@@ -210,7 +210,7 @@ export function HeroSection({
         id="top"
         className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl grid-cols-1 items-center gap-8 px-5 pb-14 pt-20 sm:px-8 min-[43.75rem]:grid-cols-[0.82fr_1.18fr] min-[43.75rem]:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pt-28"
       >
-      <div className="flex justify-center">
+      <div className="flex justify-center min-[43.75rem]:col-start-1 min-[43.75rem]:row-start-1 lg:row-span-2">
         <PortraitStage
           introDone={introDone}
           isBlinking={isBlinking}
@@ -221,23 +221,23 @@ export function HeroSection({
       </div>
 
       <div
-        className={`mx-auto w-full max-w-[34rem] transition-opacity duration-500 min-[43.75rem]:mx-0 min-[43.75rem]:max-w-none lg:max-w-[34rem] ${
+        className={`mx-auto w-full max-w-[34rem] transition-opacity duration-500 min-[43.75rem]:contents lg:block lg:mx-0 lg:max-w-[34rem] ${
           introDone
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
       >
-        <div className="mb-4 flex flex-wrap items-center justify-center gap-3 text-sm text-[#8a96a3] min-[43.75rem]:justify-start">
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-[#4cc9ff]" aria-hidden="true" />
-            {CONTACT_INFO.location}
-          </span>
-          <span className="rounded-full border border-[#4cc9ff] px-3 py-0.5 text-xs text-[#4cc9ff]">
-            Available for hire
-          </span>
-        </div>
+        <div className="min-[43.75rem]:col-start-2 min-[43.75rem]:row-start-1">
+          <div className="mb-4 flex flex-wrap items-center justify-center gap-3 text-sm text-[#8a96a3] min-[43.75rem]:justify-start">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-[#4cc9ff]" aria-hidden="true" />
+              {CONTACT_INFO.location}
+            </span>
+            <span className="rounded-full border border-[#4cc9ff] px-3 py-0.5 text-xs text-[#4cc9ff]">
+              Available for hire
+            </span>
+          </div>
 
-        <div className="block">
           <div className="relative rounded-2xl border border-white/10 bg-[#0e1219] p-6">
             <span
               aria-hidden="true"
@@ -300,9 +300,10 @@ export function HeroSection({
           >
             {typedBody}
           </p>
+          </div>
         </div>
 
-        <div className="mt-5 md:mt-0 lg:mt-5">
+        <div className="mt-5 min-[43.75rem]:col-span-2 min-[43.75rem]:row-start-2 min-[43.75rem]:mt-0 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:mt-5">
           <div
             className={`transition-opacity duration-300 ${
               chipsVisible ? "opacity-100 visible" : "opacity-0 invisible"
@@ -388,7 +389,6 @@ export function HeroSection({
           )}
         </div>
       </div>
-    </div>
 
       {!introDone && (
         <button
