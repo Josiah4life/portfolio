@@ -6,6 +6,9 @@ export type ServiceNeed = {
   relatedTools: string[];
 };
 
+export const SITE_URL =
+  process.env.SITE_URL || "https://josiah-ps-portfolio.vercel.app";
+
 export const CONTACT_INFO = {
   name: "Josiah Olaoye",
   role: "Full-Stack & Design Engineer",
