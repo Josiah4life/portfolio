@@ -138,7 +138,7 @@ export function PortraitStage({
       type="button"
       onClick={handleTap}
       aria-label="Josiah portrait — tap to smile"
-      className={`group relative mx-auto block aspect-[464/622] w-full max-w-[300px] cursor-pointer select-none border-0 bg-transparent p-0 text-left transition-transform duration-200 ease-out active:scale-[0.98] sm:max-w-[340px] lg:max-w-[420px] ${
+      className={`group relative mx-auto block aspect-[464/622] w-full max-w-[11.5rem] cursor-pointer select-none border-0 bg-transparent p-0 text-left transition-transform duration-200 ease-out active:scale-[0.98] sm:max-w-[14.5rem] lg:max-w-[420px] ${
         isPopping ? "scale-[1.02]" : "scale-100"
       }`}
     >
