@@ -208,7 +208,7 @@ export function HeroSection({
 
       <section
         id="top"
-        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl grid-cols-1 items-center gap-8 px-5 pb-14 pt-24 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pt-28"
+        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl grid-cols-1 items-center gap-8 px-5 pb-14 pt-20 sm:px-8 min-[43.75rem]:grid-cols-[0.82fr_1.18fr] min-[43.75rem]:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pt-28"
       >
       <div className="flex justify-center">
         <PortraitStage
@@ -221,13 +221,13 @@ export function HeroSection({
       </div>
 
       <div
-        className={`mx-auto w-full max-w-[34rem] transition-opacity duration-500 md:max-w-3xl lg:mx-0 lg:max-w-[34rem] ${
+        className={`mx-auto w-full max-w-[34rem] transition-opacity duration-500 min-[43.75rem]:mx-0 min-[43.75rem]:max-w-none lg:max-w-[34rem] ${
           introDone
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
       >
-        <div className="mb-4 flex flex-wrap items-center justify-center gap-3 text-sm text-[#8a96a3] md:justify-start">
+        <div className="mb-4 flex flex-wrap items-center justify-center gap-3 text-sm text-[#8a96a3] min-[43.75rem]:justify-start">
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5 text-[#4cc9ff]" aria-hidden="true" />
             {CONTACT_INFO.location}
@@ -237,7 +237,7 @@ export function HeroSection({
           </span>
         </div>
 
-        <div className="md:grid md:grid-cols-[1.15fr_0.85fr] md:items-start md:gap-6 lg:block">
+        <div className="block">
           <div className="relative rounded-2xl border border-white/10 bg-[#0e1219] p-6">
             <span
               aria-hidden="true"
