@@ -237,8 +237,15 @@ function makeRandomEncoded() {
 
 export function ScrambleTextCard() {
   const [encoded, setEncoded] = useState(true);
-  const [display, setDisplay] = useState(() => makeRandomEncoded());
+  const [display, setDisplay] = useState("X9#K4M2 P7@Q L8$R5.");
   const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      setDisplay(makeRandomEncoded());
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
 
   const handleToggle = () => {
     if (timerRef.current) window.clearInterval(timerRef.current);
