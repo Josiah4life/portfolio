@@ -5,6 +5,12 @@ import { motion } from "motion/react";
 import { z } from "zod";
 import { RequestValidationError, toActionError } from "@/backend/lib/errors";
 import { ClothWarpCard } from "@/frontend/components/work/cloth-warp-card";
+import {
+  ElasticStringCard,
+  HoloTiltCard,
+  MagneticDockCard,
+  ScrambleTextCard,
+} from "@/frontend/components/work/kinetic-lab-widgets";
 import { ParticleFieldCanvas } from "@/frontend/components/work/particle-field-canvas";
 
 const DemoInquirySchema = z.object({
@@ -165,6 +171,11 @@ export function KineticLabDemo() {
           </p>
         )}
       </div>
+
+      <ElasticStringCard />
+      <MagneticDockCard />
+      <HoloTiltCard />
+      <ScrambleTextCard />
     </div>
   );
 }
