@@ -250,19 +250,16 @@ export function ScrambleTextCard() {
   const handleToggle = () => {
     if (timerRef.current) window.clearInterval(timerRef.current);
 
-    if (!encoded) {
-      setEncoded(true);
-      setDisplay(makeRandomEncoded());
-      return;
-    }
-
+    const nextEncoded = !encoded;
+    const goal = nextEncoded ? makeRandomEncoded() : TARGET_TEXT;
     let step = 0;
-    setEncoded(false);
+    setEncoded(nextEncoded);
 
     timerRef.current = window.setInterval(() => {
       step += 0.5;
       setDisplay(
-        TARGET_TEXT.split("")
+        goal
+          .split("")
           .map((char, idx) => {
             if (char === " ") return " ";
             if (idx < step) return char;
@@ -271,7 +268,7 @@ export function ScrambleTextCard() {
           .join("")
       );
 
-      if (step >= TARGET_TEXT.length && timerRef.current) {
+      if (step >= goal.length && timerRef.current) {
         window.clearInterval(timerRef.current);
         timerRef.current = null;
       }
