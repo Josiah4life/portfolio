@@ -214,7 +214,7 @@ export function HoloTiltCard() {
               Design Eng
             </div>
             <div className="mt-0.5 text-sm font-bold text-[#eaf0f6]">
-              Josiah Olaoye
+              Josiah
             </div>
           </div>
           <span className="h-7 w-7 rounded-lg border border-[#4cc9ff]/40 bg-[#4cc9ff]/10" />
@@ -227,13 +227,30 @@ export function HoloTiltCard() {
 const TARGET_TEXT = "Shipped with craft.";
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@$%";
 
+function makeRandomEncoded() {
+  return TARGET_TEXT.split("")
+    .map((char) =>
+      char === " " ? " " : CHARS[Math.floor(Math.random() * CHARS.length)]
+    )
+    .join("");
+}
+
 export function ScrambleTextCard() {
-  const [display, setDisplay] = useState(TARGET_TEXT);
+  const [encoded, setEncoded] = useState(true);
+  const [display, setDisplay] = useState(() => makeRandomEncoded());
   const timerRef = useRef<number | null>(null);
 
-  const runScramble = () => {
+  const handleToggle = () => {
     if (timerRef.current) window.clearInterval(timerRef.current);
+
+    if (!encoded) {
+      setEncoded(true);
+      setDisplay(makeRandomEncoded());
+      return;
+    }
+
     let step = 0;
+    setEncoded(false);
 
     timerRef.current = window.setInterval(() => {
       step += 0.5;
@@ -266,8 +283,7 @@ export function ScrambleTextCard() {
         8. Scramble Text Decoder
       </h3>
       <p className="mt-1 text-sm text-[#8a96a3]">
-        Tap the button to watch encrypted characters decode into a clean
-        message.
+        Tap to decode the random string, or encode it back into a new one.
       </p>
 
       <div className="mt-4 flex h-32 flex-col items-center justify-center gap-3 rounded-xl border border-white/10 bg-[#080a0f] px-4">
@@ -276,10 +292,10 @@ export function ScrambleTextCard() {
         </div>
         <button
           type="button"
-          onClick={runScramble}
+          onClick={handleToggle}
           className="cursor-pointer rounded-full border border-white/15 px-4 py-1.5 text-xs font-medium text-[#eaf0f6] transition-colors hover:border-[#4cc9ff] hover:text-[#4cc9ff] active:scale-[0.97]"
         >
-          Decode text
+          {encoded ? "Decode text" : "Encode text"}
         </button>
       </div>
     </div>
