@@ -81,7 +81,16 @@ export function PortraitStage({
     };
 
     if (isWebkit) {
-      return startWipeFallback();
+      const raf = window.requestAnimationFrame(() => {
+        setUseSafariWipe(true);
+      });
+      const timer = window.setTimeout(() => {
+        onIntroComplete();
+      }, 4200);
+      return () => {
+        window.cancelAnimationFrame(raf);
+        window.clearTimeout(timer);
+      };
     }
 
     const frame = window.requestAnimationFrame(() => {
@@ -138,7 +147,7 @@ export function PortraitStage({
       type="button"
       onClick={handleTap}
       aria-label="Josiah portrait — tap to smile"
-      className={`group relative mx-auto block aspect-[464/622] w-full max-w-[11.5rem] cursor-pointer select-none border-0 bg-transparent p-0 text-left transition-transform duration-200 ease-out active:scale-[0.98] sm:max-w-[14.5rem] lg:max-w-[420px] ${
+      className={`group relative mx-auto block aspect-[464/622] w-full max-w-[11.5rem] cursor-pointer select-none border-0 bg-transparent p-0 text-left transition-transform duration-200 ease-out active:scale-[0.98] min-[43.75rem]:max-w-[15rem] lg:max-w-[22.5rem] ${
         isPopping ? "scale-[1.02]" : "scale-100"
       }`}
     >
@@ -148,6 +157,16 @@ export function PortraitStage({
       />
 
       <div className="pointer-events-none absolute inset-0 translate-x-[5.3%]">
+        {!introDone && useSafariWipe && (
+          <Image
+            src="/portrait/portrait-intro-safari.webp"
+            alt=""
+            fill
+            unoptimized
+            priority
+            className="z-10 object-contain"
+          />
+        )}
         {!introDone && readyToPlayVideo && !useSafariWipe && (
           <video
             ref={videoRef}
@@ -165,7 +184,7 @@ export function PortraitStage({
           src="/portrait/portrait-eyes-open.webp"
           alt="Illustrated portrait of Josiah Olaoye"
           fill
-          sizes="(max-width: 640px) 300px, (max-width: 1024px) 340px, 420px"
+          sizes="(max-width: 699px) 184px, (max-width: 1023px) 240px, 360px"
           priority
           draggable={false}
           style={
@@ -183,7 +202,7 @@ export function PortraitStage({
           alt=""
           aria-hidden="true"
           fill
-          sizes="(max-width: 640px) 300px, (max-width: 1024px) 340px, 420px"
+          sizes="(max-width: 699px) 184px, (max-width: 1023px) 240px, 360px"
           draggable={false}
           className={`z-20 object-contain ${
             introDone && isBlinking && !isSmiling ? "opacity-100" : "opacity-0"
@@ -195,7 +214,7 @@ export function PortraitStage({
           alt=""
           aria-hidden="true"
           fill
-          sizes="(max-width: 640px) 300px, (max-width: 1024px) 340px, 420px"
+          sizes="(max-width: 699px) 184px, (max-width: 1023px) 240px, 360px"
           draggable={false}
           className={`z-20 object-contain transition-opacity ease-out ${
             introDone && isSmiling

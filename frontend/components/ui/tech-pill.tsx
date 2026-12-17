@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Cloud, Mail, ShieldCheck, Sparkles } from "lucide-react";
+import { Cloud, Layers, Mail, ShieldCheck, Sparkles } from "lucide-react";
 
 const ICON_MAP: Record<string, string> = {
   "Next.js": "/icons/nextdotjs.svg",
@@ -49,6 +49,9 @@ export function TechPill({ name, highlighted = false }: TechPillProps) {
     }
     if (name === "AWS") {
       return <Cloud className="h-3 w-3 shrink-0" aria-hidden="true" />;
+    }
+    if (name === "Zustand") {
+      return <Layers className="h-3 w-3 shrink-0" aria-hidden="true" />;
     }
     return null;
   };

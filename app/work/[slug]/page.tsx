@@ -21,6 +21,9 @@ export async function generateMetadata({
     return { title: "Project Not Found" };
   }
 
+  const ogImage =
+    project.previewMedia?.poster ?? "/og-image.png";
+
   return {
     title: project.title,
     description: project.summary,
@@ -29,10 +32,16 @@ export async function generateMetadata({
       description: project.summary,
       images: [
         {
-          url: project.previewMedia?.poster ?? "/about/josiah-park-background.webp",
+          url: ogImage,
           alt: project.title,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | Josiah Olaoye`,
+      description: project.summary,
+      images: [ogImage],
     },
   };
 }
@@ -63,11 +72,14 @@ async function CaseStudyContent({
   params: PageProps<"/work/[slug]">["params"];
 }) {
   const { slug } = await params;
-  const project = PROJECTS.find((item) => item.slug === slug);
+  const projectIndex = PROJECTS.findIndex((item) => item.slug === slug);
+  const project = projectIndex >= 0 ? PROJECTS[projectIndex] : undefined;
 
   if (!project) {
     notFound();
   }
+
+  const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
 
   const whatsappHref = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
     `Hi Josiah, I checked your ${project.title} case study and want to talk about a project.`
@@ -176,6 +188,23 @@ async function CaseStudyContent({
             Chat on WhatsApp
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
+        </div>
+
+        <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-6 text-sm">
+          <Link
+            href="/#work"
+            className="inline-flex items-center gap-1.5 text-[#8a96a3] transition-colors hover:text-[#eaf0f6]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            All projects
+          </Link>
+          <Link
+            href={`/work/${nextProject.slug}`}
+            className="inline-flex items-center gap-1.5 font-medium text-[#eaf0f6] transition-colors hover:text-[#4cc9ff]"
+          >
+            Next: {nextProject.title}
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </main>
   );

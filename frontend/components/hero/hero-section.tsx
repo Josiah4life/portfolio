@@ -208,9 +208,16 @@ export function HeroSection({
 
       <section
         id="top"
-        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl grid-cols-1 items-center gap-8 px-5 pb-14 pt-20 sm:px-8 min-[43.75rem]:grid-cols-[0.82fr_1.18fr] min-[43.75rem]:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pt-28"
+        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl grid-cols-1 items-center gap-8 px-5 pb-14 pt-20 sm:px-8 min-[43.75rem]:grid-cols-[0.82fr_1.18fr] min-[43.75rem]:content-center min-[43.75rem]:gap-x-8 min-[43.75rem]:gap-y-6 min-[43.75rem]:pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:content-center lg:gap-x-14 lg:gap-y-6 lg:pt-28"
       >
-      <div className="flex justify-center min-[43.75rem]:col-start-1 min-[43.75rem]:row-start-1 lg:row-span-2">
+      <div className="sr-only">
+        <h1>Hey, I’m Josiah.</h1>
+        <p>
+          I make websites, web apps and AI features for businesses, brands and
+          anyone with an idea worth putting online.
+        </p>
+      </div>
+      <div className="flex justify-center min-[43.75rem]:col-start-1 min-[43.75rem]:row-start-1">
         <PortraitStage
           introDone={introDone}
           isBlinking={isBlinking}
@@ -241,7 +248,7 @@ export function HeroSection({
           <div className="relative rounded-2xl border border-white/10 bg-[#0e1219] p-6">
             <span
               aria-hidden="true"
-              className="absolute -top-[9px] left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-white/10 bg-[#0e1219] lg:-left-[9px] lg:top-14 lg:translate-x-0 lg:-rotate-45 lg:border-b lg:border-t-0"
+              className="absolute -top-[9px] left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-white/10 bg-[#0e1219] min-[43.75rem]:-left-[9px] min-[43.75rem]:top-14 min-[43.75rem]:translate-x-0 min-[43.75rem]:-rotate-45 min-[43.75rem]:border-b min-[43.75rem]:border-t-0"
             />
 
           <div className="mb-3.5 flex items-center gap-3">
@@ -329,7 +336,7 @@ export function HeroSection({
             )}
           </p>
 
-          <div className="flex max-w-[34rem] flex-wrap gap-2.5">
+          <div className="flex max-w-[34rem] flex-wrap gap-2.5 min-[43.75rem]:max-w-none lg:max-w-[34rem]">
             {SERVICE_NEEDS.map((item, idx) => {
               const isSelected = selectedNeeds.includes(item.id);
               const isGlow = highlightedNeedId === item.id;

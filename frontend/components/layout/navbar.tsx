@@ -121,13 +121,13 @@ export function Navbar({ introDone }: NavbarProps) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
         <a
           href="#top"
-          aria-label="Back to top"
+          aria-label="Josiah Olaoye, home"
           className="relative flex h-9 items-center font-extrabold tracking-tight text-[#eaf0f6] no-underline"
         >
           <div
             ref={brandRef}
             className="flex items-center whitespace-pre text-base sm:text-lg"
-            aria-hidden={docked}
+            aria-hidden="true"
           >
             {BRAND_CHARS.map((char, index) => (
               <span
@@ -142,8 +142,8 @@ export function Navbar({ introDone }: NavbarProps) {
 
           <div
             ref={avatarRef}
+            aria-hidden="true"
             className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center gap-2.5 opacity-0"
-            aria-hidden={!docked}
           >
             <span
               id="nav-portrait-slot"
